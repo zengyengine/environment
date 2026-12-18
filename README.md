@@ -20,10 +20,10 @@ Status: initial version (`0.1.0`). Tested with Zig `0.17.1` and the Zengy and Fo
 ## Install
 
 ```sh
-zig fetch --save=zengy_environment git+https://github.com/zengyengine/environment#COMMIT
+zig fetch --save=zengy_environment git+https://github.com/zengyengine/environment#8c9a4dd3371cbb048267e8c07bdaecfef0fc91c3
 ```
 
-Replace `COMMIT` with the immutable revision you intend to use. Zig also fetches the Foundation dependency recorded in this package's `build.zig.zon`.
+That revision is the initial published commit. It pins Foundation `661d317499a87cdf65e2325e53e47234cc444b4e`. Pin a later commit explicitly when you adopt one.
 
 `build.zig` of your project:
 
