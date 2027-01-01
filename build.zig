@@ -3,6 +3,7 @@ const std = @import("std");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const with_zengy = b.option(bool, "with-zengy", "Build optional Zengy plugins and visual examples") orelse false;
     const foundation_dep = b.dependency("zengy_foundation", .{ .target = target, .optimize = optimize });
     const foundation = foundation_dep.module("zengy_foundation");
 
@@ -50,6 +51,7 @@ pub fn build(b: *std.Build) void {
         test_step.dependOn(&b.addRunArtifact(module_tests).step);
     }
 
+    if (with_zengy) {
     if (b.lazyDependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true })) |sdk| {
         const plugin = b.addModule("environment_plugin", .{
             .root_source_file = b.path("src/plugin.zig"),
@@ -66,6 +68,7 @@ pub fn build(b: *std.Build) void {
         const plugin_step = b.step("test-plugin", "Run optional Zengy plugin tests");
         plugin_step.dependOn(&b.addRunArtifact(plugin_tests).step);
         test_step.dependOn(plugin_step);
+    }
     }
 
     const example_mod = b.createModule(.{
@@ -106,10 +109,12 @@ pub fn build(b: *std.Build) void {
         module_example_step.dependOn(&module_example_run.step);
     }
 
-    addVisualExamples(b, target, optimize, &.{
-        .{ .name = "wind", .path = "examples/wind_visual/main.zig", .imports = &.{"wind"} },
-        .{ .name = "day-night", .path = "examples/day_night_visual/main.zig", .imports = &.{ "day_night", "world_time" } },
-    });
+    if (with_zengy) {
+        addVisualExamples(b, target, optimize, &.{
+            .{ .name = "wind", .path = "examples/wind_visual/main.zig", .imports = &.{"wind"} },
+            .{ .name = "day-night", .path = "examples/day_night_visual/main.zig", .imports = &.{ "day_night", "world_time" } },
+        });
+    }
 }
 
 const VisualExample = struct {
