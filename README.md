@@ -218,9 +218,9 @@ Windowed examples need SDL3, the desktop Zengy profile, and wgpu-native:
 # from a Zengy checkout
 python3 tools/wgpu/install_wgpu.py --output .deps/wgpu-native
 
-zig build run-example-wind-visual -Dwgpu-root=/absolute/path/to/.deps/wgpu-native
-zig build run-example-day-night-visual -Dwgpu-root=/absolute/path/to/.deps/wgpu-native
-zig build run-examples-visual -Dwgpu-root=/absolute/path/to/.deps/wgpu-native
+zig build run-example-wind-visual -Dwgpu-root=/absolute/path/to/.deps/wgpu-native -Dwith-zengy=true
+zig build run-example-day-night-visual -Dwgpu-root=/absolute/path/to/.deps/wgpu-native -Dwith-zengy=true
+zig build run-examples-visual -Dwgpu-root=/absolute/path/to/.deps/wgpu-native -Dwith-zengy=true
 ```
 
 When this repository sits next to a Zengy checkout at `../../..`, the default `wgpu-root` points at that checkout's `.deps/wgpu-native`. Pass `-Dwgpu-root` otherwise. Escape or the close button ends the window. `ZENGY_EXAMPLE_FRAMES=12` exits after 12 frames.
@@ -236,7 +236,7 @@ World Time and Weather stay headless because they are clocks and numeric profile
 
 ```sh
 zig build test --summary all
-zig build test-plugin
+zig build test-plugin -Dwith-zengy=true
 ```
 
 `zig build test` runs the unit tests and the headless examples. The Zengy plugin and visual examples are opt-in with `-Dwith-zengy=true`; plain module imports and headless tests do not resolve the SDK. Simulation stays deterministic and does not need a window or a GPU.
